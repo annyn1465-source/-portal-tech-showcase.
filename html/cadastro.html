@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro</title>
+<link rel="stylesheet" href="style.css">
+
+
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+
+<body>
+  <div class="container">
+    <h2>Cadastro</h2>
+
+    <form>
+      <fieldset>
+        <legend>Dados Pessoais</legend>
+
+        <div class="form-group">
+          <label for="nome">Nome completo</label>
+          <input 
+            type="text" 
+            id="nome" 
+            name="nome"
+            placeholder="João Silva" 
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">E-mail</label>
+          <input 
+            type="email" 
+            id="email" 
+            placeholder="example@gmail.com"
+            required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Senha</label>
+          <input 
+            type="password" 
+            id="password" 
+            name="password"
+            required>
+        </div>
+      </fieldset>
+
+      <button type="submit">Cadastrar</button>
+    </form>
+
+    <hr>
+
+    <h2>Ou entre com Google</h2>
+
+    
+    <div id="g_id_onload"
+         data-client_id="SEU_CLIENT_ID.apps.googleusercontent.com"
+         data-callback="handleCredentialResponse">
+    </div>
+
+    <div class="g_id_signin"
+         data-type="standard"
+         data-size="large"
+         data-theme="outline"
+         data-text="signin_with"
+         data-shape="rectangular"
+         data-logo_alignment="left">
+    </div>
+  </div>
+
+  <script>
+    function handleCredentialResponse(response) {
+      console.log("Token JWT recebido:", response.credential);
+      alert("Login com Google realizado com sucesso!");
+      
+      
+    }
+  </script>
+</body>
+</html>
